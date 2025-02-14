@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Service Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            min-height: 100vh;
+            padding: 2rem;
+            margin: 0;
+        }
+
+        .dashboard-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #2d3436;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .category-section {
+            margin-bottom: 2.5rem;
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .category-section:hover {
+            transform: translateY(-3px);
+        }
+
+        .category-header {
+            color: #2d3436;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ff007f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .service-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #4a4a4a;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .service-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ffe6f2;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .service-input:focus {
+            outline: none;
+            border-color: #ff36f2;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #ff007f, #8b5cf6);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #ffe6e6;
+            border-radius: 8px;
+            border: 1px solid #ffb3b3;
+            display: none;
+        }
+
+        .mandatory-star {
+            color: #dc3545;
+            margin-left: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Service Management Portal ✨</h1>
+        
+        <!-- Organization Name Input -->
+        <div class="service-input-group">
+            <label class="service-label">Organization Name<span class="mandatory-star">*</span></label>
+            <input type="text" class="service-input" id="orgName" placeholder="Enter your organization name" required>
+        </div>
+
+        <!-- Entertainment Categories -->
+        <div class="category-section">
+            <h2 class="category-header">🎵 Music Services</h2>
+            <div class="service-input-group">
+                <label class="service-label">Music Type Offered</label>
+                <input type="text" class="service-input" id="musicInput" placeholder="Live Band, DJ, Classical...">
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-header">💃 Dance Services</h2>
+            <div class="service-input-group">
+                <label class="service-label">Dance Styles Offered</label>
+                <input type="text" class="service-input" id="danceInput" placeholder="Salsa, Bollywood, Contemporary...">
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-header">🎨 Decoration Services</h2>
+            <div class="service-input-group">
+                <label class="service-label">Decoration Specialties</label>
+                <input type="text" class="service-input" id="decorInput" placeholder="Wedding Themes, Corporate Events...">
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-header">📸 Photography Services</h2>
+            <div class="service-input-group">
+                <label class="service-label">Photography Styles</label>
+                <input type="text" class="service-input" id="photoInput" placeholder="Candid, Portrait, Event Coverage...">
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-header">🍽️ Food Services</h2>
+            <div class="service-input-group">
+                <label class="service-label">Cuisine Specialties</label>
+                <input type="text" class="service-input" id="foodInput" placeholder="Italian, Indian, Vegan...">
+            </div>
+        </div>
+
+        <!-- Other Services -->
+        <div class="category-section">
+            <h2 class="category-header">🎭 Other Services</h2>
+            <div class="service-input-group">
+                <label class="service-label">Additional Offerings</label>
+                <input type="text" class="service-input" id="otherInput" placeholder="Magicians, Stand-up Comedy...">
+            </div>
+        </div>
+
+        <!-- Address Input -->
+        <div class="service-input-group">
+            <label class="service-label">Service Address<span class="mandatory-star">*</span></label>
+            <input type="text" class="service-input" id="address" placeholder="Enter your service address" required>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMsg"></div>
+
+        <!-- Finish Button -->
+        <button class="submit-button" onclick="validateForm()">Finish Setup 🚀</button>
+    </div>
+
+    <script>
+        // Previous validation script remains exactly the same
+        function validateForm() {
+            const orgName = document.getElementById('orgName').value;
+            const address = document.getElementById('address').value;
+            const entertainmentFields = [
+                document.getElementById('musicInput').value,
+                document.getElementById('danceInput').value,
+                document.getElementById('decorInput').value,
+                document.getElementById('photoInput').value,
+                document.getElementById('foodInput').value,
+                document.getElementById('otherInput').value
+            ];
+
+            const errorMsg = document.getElementById('errorMsg');
+
+            // Check mandatory fields
+            if (!orgName || !address) {
+                errorMsg.textContent = "🌟 Organization Name and Address are required fields";
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Check at least one entertainment field filled
+            const hasEntertainment = entertainmentFields.some(field => field.trim() !== '');
+            
+            if (!hasEntertainment) {
+                errorMsg.textContent = "🎯 Please fill in at least one service category";
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // If all validations pass
+            errorMsg.style.display = 'none';
+            window.location.href = 'partex.html';
+        }
+    </script>
+</body>
+</html>
