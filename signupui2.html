@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Keep all previous CSS styles from the second code */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body { 
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container { 
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            color: #2E2E2E;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f8f8;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff758c;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 117, 140, 0.1);
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .gender-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .gender-option input[type="radio"] {
+            display: none;
+        }
+
+        .gender-option label {
+            display: block;
+            padding: 12px;
+            background: #f8f8f8;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gender-option input:checked + label {
+            border-color: #ff758c;
+            background: #fff5f7;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.3);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #ff4444;
+            border: 1px solid #ffaaaa;
+        }
+
+        .validation-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            display: none;
+        }
+
+        .valid .validation-icon {
+            display: block;
+            color: #4CAF50;
+        }
+
+        .invalid .validation-icon {
+            display: block;
+            color: #ff4444;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #ff758c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Join Our Community ✨</h2>
+        
+        <div class="input-group">
+            <input type="text" id="newName" placeholder="Full Name" required>
+            <span class="validation-icon">✓</span>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="newPassword" placeholder="Create Password" required>
+            <span class="validation-icon">✓</span>
+        </div>
+
+        <div class="input-group">
+            <input type="tel" id="newPhone" placeholder="Phone Number" required>
+            <span class="validation-icon">✓</span>
+        </div>
+
+        <div class="input-group">
+            <input type="email" id="newEmail" placeholder="Email Address" required>
+            <span class="validation-icon">✓</span>
+        </div>
+
+        <div class="input-group">
+            <input type="date" id="newDOB" required>
+        </div>
+
+        <div class="input-group">
+            <div class="gender-options">
+                <div class="gender-option">
+                    <input type="radio" name="gender" id="male" value="Male" required>
+                    <label for="male">Male</label>
+                </div>
+                <div class="gender-option">
+                    <input type="radio" name="gender" id="female" value="Female">
+                    <label for="female">Female</label>
+                </div>
+                <div class="gender-option">
+                    <input type="radio" name="gender" id="other" value="Other">
+                    <label for="other">Other</label>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="handleSubmit('User')">Join as User</button>
+        <button onclick="handleSubmit('Partner')" style="background: linear-gradient(135deg, #7f7fd5, #86a8e7);">
+            Become a Partner
+        </button>
+
+        <p class="login-link">Already have an account? <a href="login.html">Sign In</a></p>
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        // Validation functions
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            const phoneRegex = /^\d{10}$/;
+            return phoneRegex.test(phone);
+        }
+
+        // Real-time validation
+        const validationFields = {
+            'newName': (val) => val.length > 0,
+            'newPassword': (val) => val.length >= 8,
+            'newPhone': validatePhone,
+            'newEmail': validateEmail
+        };
+
+        Object.entries(validationFields).forEach(([fieldId, validator]) => {
+            document.getElementById(fieldId).addEventListener('input', function(e) {
+                const parent = this.parentElement;
+                parent.classList.remove('valid', 'invalid');
+                
+                if (validator(this.value.trim())) {
+                    parent.classList.add('valid');
+                } else if (this.value.length > 0) {
+                    parent.classList.add('invalid');
+                }
+            });
+        });
+
+        // Main form handler
+        function handleSubmit(userType) {
+            const inputs = {
+                name: document.getElementById('newName').value.trim(),
+                password: document.getElementById('newPassword').value.trim(),
+                phone: document.getElementById('newPhone').value.trim(),
+                email: document.getElementById('newEmail').value.trim(),
+                dob: document.getElementById('newDOB').value,
+                gender: document.querySelector('input[name="gender"]:checked')?.value || ''
+            };
+
+            const messageDiv = document.getElementById('message');
+            messageDiv.className = 'message';
+            messageDiv.textContent = '';
+
+            // Check all fields
+            let hasError = false;
+            Object.entries(inputs).forEach(([key, value]) => {
+                const fieldId = `new${key.charAt(0).toUpperCase() + key.slice(1)}`;
+                const field = document.getElementById(fieldId)?.parentElement;
+                
+                if (!value) {
+                    if (field) field.classList.add('invalid');
+                    hasError = true;
+                }
+            });
+
+            if (hasError) {
+                messageDiv.textContent = 'Please fill in all fields!';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            // Validate email
+            if (!validateEmail(inputs.email)) {
+                document.getElementById('newEmail').parentElement.classList.add('invalid');
+                messageDiv.textContent = 'Invalid email format!';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            // Validate phone
+            if (!validatePhone(inputs.phone)) {
+                document.getElementById('newPhone').parentElement.classList.add('invalid');
+                messageDiv.textContent = 'Phone number must be 10 digits!';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            // Check username availability
+            if (localStorage.getItem(inputs.name)) {
+                messageDiv.textContent = 'Username already exists!';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            // Save user data
+            localStorage.setItem(inputs.name, JSON.stringify({
+                password: inputs.password,
+                phone: inputs.phone,
+                email: inputs.email,
+                dob: inputs.dob,
+                gender: inputs.gender,
+                userType: userType
+            }));
+
+            // Redirect
+            window.location.href = userType === 'User' ? 'user_page.html' : 'partner_page.html';
+        }
+    </script>
+</body>
+</html>
