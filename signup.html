@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            color: #2E2E2E;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f8f8;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff758c;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 117, 140, 0.1);
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .gender-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .gender-option input[type="radio"] {
+            display: none;
+        }
+
+        .gender-option label {
+            display: block;
+            padding: 12px;
+            background: #f8f8f8;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gender-option input:checked + label {
+            border-color: #ff758c;
+            background: #fff5f7;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.3);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #ff4444;
+            border: 1px solid #ffaaaa;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #ff758c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Create Account ✨</h2>
+        
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+        </div>
+
+        <div class="input-group">
+            <input type="date" id="dob" required>
+        </div>
+
+        <div class="input-group">
+            <div class="gender-options">
+                <div class="gender-option">
+                    <input type="radio" name="gender" id="male" value="Male" required>
+                    <label for="male">Male</label>
+                </div>
+                <div class="gender-option">
+                    <input type="radio" name="gender" id="female" value="Female">
+                    <label for="female">Female</label>
+                </div>
+                <div class="gender-option">
+                    <input type="radio" name="gender" id="other" value="Other">
+                    <label for="other">Other</label>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="signup('user')">Sign Up as User</button>
+        <button onclick="signup('partner')" style="background: linear-gradient(135deg, #7f7fd5, #86a8e7);">
+            Sign Up as Partner
+        </button>
+
+        <p class="login-link">Already have an account? <a href="login.html">Login here</a></p>
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+    
+        function validatePhone(phone) {
+            return /^\d{10}$/.test(phone);
+        }
+    
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+    
+        function signup(userType) {
+            const userData = {
+                username: document.getElementById('username').value.trim(),
+                password: document.getElementById('password').value,
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                dob: document.getElementById('dob').value,
+                gender: document.querySelector('input[name="gender"]:checked')?.value || '',
+                userType: userType
+            };
+    
+            const messageDiv = document.getElementById('message');
+            messageDiv.className = 'message';
+            messageDiv.textContent = '';
+    
+            // Validation checks
+            if (!userData.username) {
+                showError('Username is required');
+                return;
+            }
+            if (!validatePassword(userData.password)) {
+                showError('Password must be at least 8 characters');
+                return;
+            }
+            if (!validateEmail(userData.email)) {
+                showError('Invalid email address');
+                return;
+            }
+            if (!validatePhone(userData.phone)) {
+                showError('Invalid phone number (10 digits required)');
+                return;
+            }
+            if (!userData.dob) {
+                showError('Date of birth is required');
+                return;
+            }
+            if (!userData.gender) {
+                showError('Please select a gender');
+                return;
+            }
+    
+            // Check if username already exists
+            if (localStorage.getItem(userData.username)) {
+                showError('Username already exists');
+                return;
+            }
+    
+            // Save to localStorage
+            localStorage.setItem(userData.username, JSON.stringify(userData));
+            
+            // Redirect based on user type
+            if (userType === 'user') {
+                window.location.href = 'login.html';
+            } else if (userType === 'partner') {
+                window.location.href = 'partf.html';
+            }
+        }
+    
+        function showError(message) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.classList.add('error');
+        }
+    </script>
+</body>
+</html>

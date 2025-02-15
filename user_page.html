@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USER PAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet"> <!-- Importing fun fonts -->
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #f0f0f0; /* Light background color */
+        }
+        .container { 
+            max-width: 600px; 
+            margin: auto; 
+            padding: 20px; 
+            background-color: white; /* White background for the container */
+            border-radius: 5px; /* Rounded corners */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+        h2 {
+            font-family: 'Pacifico', cursive; /* Fun font for the heading */
+            font-size: 36px; /* Larger font size for the heading */
+            color: #007BFF; /* Fun color for the heading */
+            text-align: center; /* Center the heading */
+        }
+        p {
+            font-size: 18px; /* Larger font size for paragraphs */
+            line-height: 1.5; /* Increase line height for readability */
+            color: #333; /* Darker color for text */
+        }
+        button { 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            background-color: #007BFF; /* Button color */
+            color: white; /* Text color */
+            cursor: pointer; 
+            margin-top: 20px; /* Space above the button */
+            font-size: 18px; /* Larger font size for the button */
+            transition: background-color 0.3s; /* Smooth transition for hover effect */
+        }
+        button:hover {
+            background-color: #0056b3; /* Darker shade on hover */
+        }
+        .nav-links {
+            margin-top: 20px; /* Space above navigation links */
+            text-align: center; /* Center the links */
+        }
+        .nav-links a {
+            margin: 0 10px; /* Space between links */
+            text-decoration: none; /* Remove underline */
+            color: #007BFF; /* Link color */
+            font-size: 18px; /* Larger font size for links */
+        }
+        .nav-links a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>USER PAGE</h2>
+        <p>Thank you for joining us.</p>
+        <p>Hope we have a smooth collaboration.</p>
+        <button onclick="Logout()">Logout</button>
+
+        <div class="nav-links">
+            <a href="signup.html">Sign Up</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        function Logout() {
+            window.location.href = "login.html"; // Redirect to login page
+        }
+    </script>
+</body>
+</html>

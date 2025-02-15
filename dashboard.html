@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            padding: 2rem;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            color: #2E2E2E;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #f8f8f8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.3);
+        }
+
+        .filter {
+            margin-bottom: 2.5rem;
+            text-align: right;
+        }
+
+        select {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #ffe6f2;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: #666;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #ff758c;
+            box-shadow: 0 0 0 3px rgba(255, 117, 140, 0.1);
+        }
+
+        .vendor-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .vendor-button {
+            background: #ffffff;
+            border: 2px solid #ffe6f2;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #2E2E2E;
+        }
+
+        .vendor-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.15);
+            border-color: #ff758c;
+        }
+
+        .vendor-info {
+            flex: 2;
+        }
+
+        .vendor-info h3 {
+            margin: 0 0 8px 0;
+            color: #2E2E2E;
+            font-weight: 600;
+        }
+
+        .vendor-info p {
+            margin: 0;
+            color: #7f8c8d;
+        }
+
+        .vendor-stats {
+            flex: 1;
+            text-align: right;
+        }
+
+        .rating {
+            color: #ff9a9e;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .price {
+            color: #7f7fd5;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        .category-tag {
+            font-size: 0.8em;
+            padding: 6px 15px;
+            border-radius: 20px;
+            background: #fff5f7;
+            color: #ff758c;
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vendor Directory</h1>
+        
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="Venue Planner">Venue Planner</button>
+            <button class="category-btn" data-category="Dance/Music">Dance/Music</button>
+            <button class="category-btn" data-category="Photography">Photography</button>
+            <button class="category-btn" data-category="Catering">Catering</button>
+        </div>
+
+        <div class="filter">
+            <label>Sort by:</label>
+            <select id="filterSelect">
+                <option value="none">Original Order</option>
+                <option value="price">Price</option>
+                <option value="rating">Rating (High to Low)</option>
+            </select>
+        </div>
+        
+        <div class="vendor-list" id="vendorList"></div>
+    </div>
+
+    <script>
+        const originalVendors = [
+            { name: "Grand Halls", category: "Venue Planner", location: "City Center", rating: 4.7, price: "$$$$", description: "A beautiful venue for all types of events." },
+            { name: "DJ Master", category: "Dance/Music", location: "Downtown", rating: 4.9, price: "$$$", description: "Professional DJ services for your events." },
+            { name: "Lens Magic", category: "Photography", location: "Arts District", rating: 4.8, price: "$$$$", description: "Capturing moments that last a lifetime." },
+            { name: "Tasty Events", category: "Catering", location: "Market Square", rating: 4.6, price: "$$", description: "Delicious catering for any occasion." },
+            { name: "String Quartet", category: "Dance/Music", location: "Cultural Zone", rating: 4.5, price: "$$$", description: "Elegant music for your special day." },
+            { name: "Wedding Photos Co.", category: "Photography", location: "Studio Street", rating: 4.3, price: "$$$", description: "Specializing in wedding photography." },
+            { name: "Royal Catering", category: "Catering", location: "Business District", rating: 4.7, price: "$$$$", description: "Exquisite catering services." },
+            { name: "Event Spaces Inc.", category: "Venue Planner", location: "Uptown", rating: 4.4, price: "$$$", description: "Versatile event spaces for any occasion." },
+        ];
+
+        let currentCategory = 'all';
+        let currentSort = 'none';
+
+        function displayVendors() {
+            let filteredVendors = originalVendors.filter(vendor => 
+                currentCategory === 'all' || vendor.category === currentCategory
+            );
+
+            if(currentSort === 'price') {
+                filteredVendors = [...filteredVendors].sort((a, b) => 
+                    a.price.length - b.price.length
+                );
+            } else if(currentSort === 'rating') {
+                filteredVendors = [...filteredVendors].sort((a, b) => 
+                    b.rating - a.rating
+                );
+            }
+
+            const vendorList = document.getElementById('vendorList');
+            vendorList.innerHTML = '';
+            
+            filteredVendors.forEach(vendor => {
+                const vendorButton = document.createElement('a');
+                vendorButton.className = 'vendor-button';
+                vendorButton.href = `vendor-details.html?name=${encodeURIComponent(vendor.name)}`;
+                vendorButton.innerHTML = `
+                    <div class="vendor-info">
+                        <h3>${vendor.name}</h3>
+                        <p>📍 ${vendor.location}</p>
+                        <span class="category-tag">${vendor.category}</span>
+                    </div>
+                    <div class="vendor-stats">
+                        <div class="rating">⭐ ${vendor.rating}</div>
+                        <div class="price">${vendor.price}</div>
+                    </div>
+                `;
+                vendorList.appendChild(vendorButton);
+            });
+        }
+
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.category-btn').forEach(btn => 
+                    btn.classList.remove('active'));
+                button.classList.add('active');
+                currentCategory = button.dataset.category;
+                displayVendors();
+            });
+        });
+
+        document.getElementById('filterSelect').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            displayVendors();
+        });
+
+        window.onload = displayVendors;
+    </script>
+</body>
+</html> 
